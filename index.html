@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ETR Generator System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Business Billing Tool</p>
+        <h1>ETR Generator System</h1>
+        <p class="subtitle">Create clean electronic tax receipts, calculate VAT automatically, preview the receipt, print it, and export a PDF-ready page.</p>
+      </div>
+      <button id="loadSampleBtn" class="secondary-btn">Load sample data</button>
+    </header>
+
+    <main class="grid">
+      <section class="panel form-panel">
+        <h2>Receipt Details</h2>
+        <form id="etrForm">
+          <div class="grid-2">
+            <label>
+              Business Name
+              <input type="text" id="businessName" value="GEROTECH ENTERPRISE SOLUTIONS LIMITED" required />
+            </label>
+            <label>
+              Receipt No.
+              <input type="text" id="receiptNo" value="ETR-001" required />
+            </label>
+          </div>
+
+          <div class="grid-2">
+            <label>
+              Date
+              <input type="date" id="receiptDate" required />
+            </label>
+            <label>
+              KRA PIN / Tax PIN
+              <input type="text" id="kraPin" value="P052368033E" />
+            </label>
+          </div>
+
+          <label>
+            Business Address / Contacts
+            <textarea id="businessAddress" rows="3">P.O. Box 9478 - 40100, Kisumu
+Telephone: +254 717 678055
+Email: info@gerotech.co.ke</textarea>
+          </label>
+
+          <div class="grid-2">
+            <label>
+              Customer Name
+              <input type="text" id="customerName" value="Stawisha Africa Initiative" required />
+            </label>
+            <label>
+              Prepared By
+              <input type="text" id="preparedBy" value="Daniel Otieno" />
+            </label>
+          </div>
+
+          <h3>Item Details</h3>
+          <div class="grid-2">
+            <label>
+              Item Description
+              <input type="text" id="itemDescription" value="HY260 Pro Mini Portable Projector" required />
+            </label>
+            <label>
+              Quantity
+              <input type="number" id="quantity" min="1" step="1" value="1" required />
+            </label>
+          </div>
+
+          <label>
+            Item Specifications
+            <textarea id="itemSpecs" rows="3">Native support for 4K resolution, Bluetooth 5.4, WiFi 6, 300 ANSI lumens</textarea>
+          </label>
+
+          <div class="grid-2">
+            <label>
+              Unit Price (Ksh)
+              <input type="number" id="unitPrice" min="0" step="0.01" value="120000" required />
+            </label>
+            <label>
+              VAT Rate (%)
+              <input type="number" id="vatRate" min="0" step="0.01" value="16" required />
+            </label>
+          </div>
+
+          <div class="grid-2">
+            <label>
+              Payment Method
+              <input type="text" id="paymentMethod" value="Cash / Bank / M-Pesa" />
+            </label>
+            <label>
+              Status
+              <select id="paymentStatus">
+                <option value="PAID IN FULL">PAID IN FULL</option>
+                <option value="PARTIALLY PAID">PARTIALLY PAID</option>
+                <option value="PENDING">PENDING</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            Notes
+            <textarea id="notes" rows="2">This is a system-generated Electronic Tax Receipt.</textarea>
+          </label>
+
+          <div class="button-row">
+            <button type="submit">Generate ETR</button>
+            <button type="button" id="printBtn" class="secondary-btn">Print / Save PDF</button>
+            <button type="button" id="downloadJsonBtn" class="secondary-btn">Export JSON</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel preview-panel">
+        <div id="receiptPreview" class="receipt">
+          <div class="receipt-header">
+            <div>
+              <p class="mini-label">Electronic Tax Receipt</p>
+              <h2 id="previewBusinessName"></h2>
+              <p id="previewBusinessAddress" class="muted"></p>
+            </div>
+            <div class="meta-box">
+              <p><strong>Receipt No:</strong> <span id="previewReceiptNo"></span></p>
+              <p><strong>Date:</strong> <span id="previewDate"></span></p>
+              <p><strong>PIN:</strong> <span id="previewPin"></span></p>
+            </div>
+          </div>
+
+          <div class="customer-row">
+            <div>
+              <p class="mini-label">Billed To</p>
+              <p id="previewCustomer"></p>
+            </div>
+            <div>
+              <p class="mini-label">Prepared By</p>
+              <p id="previewPreparedBy"></p>
+            </div>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Description</th>
+                <th>Qty</th>
+                <th>Unit Price</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong id="previewItem"></strong>
+                  <div class="specs" id="previewSpecs"></div>
+                </td>
+                <td id="previewQty"></td>
+                <td id="previewUnitPrice"></td>
+                <td id="previewGross"></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="totals">
+            <p><span>Net Amount:</span> <strong id="previewNet"></strong></p>
+            <p><span>VAT:</span> <strong id="previewVat"></strong></p>
+            <p class="grand-total"><span>Total Amount:</span> <strong id="previewTotal"></strong></p>
+          </div>
+
+          <div class="footer-grid">
+            <div>
+              <p class="mini-label">Payment Details</p>
+              <p><strong>Method:</strong> <span id="previewPaymentMethod"></span></p>
+              <p><strong>Status:</strong> <span id="previewPaymentStatus"></span></p>
+            </div>
+            <div>
+              <p class="mini-label">Notes</p>
+              <p id="previewNotes"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
